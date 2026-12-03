@@ -158,10 +158,9 @@ odev/241478017-git-kurtarma/
 
 ## AI Ajan Beyanı
 
-*(Bu bölüm öğrenci tarafından doldurulacaktır — çalışma boyunca kullanılan araçlar ve ajanın yaptığı, öğrenci tarafından yakalanıp düzeltilen gerçek hatalar:)*
-
-- **Kullanılan araçlar:** *(ör. Antigravity kodlama ajanı)*
+- **Kullanılan araçlar:** Antigravity kodlama ajanı (`SPEC.md`, hibrit yönlendirici iskeleti, Canvas/WebAudio arayüz, birim testleri ve eval koşucusu geliştirilirken kullanıldı).
 - **Yakalanan / düzeltilen gerçek hatalar:**
-  1. *(Öğrenci tarafından doldurulacak)*
-  2. *(Öğrenci tarafından doldurulacak)*
-  3. *(Öğrenci tarafından doldurulacak)*
+  1. **Windows / CMD ortam uyumsuzluğu:** Ajan kurulum ve çalıştırma komutlarında Linux/macOS'a özgü `python3` ve PowerShell'e özgü `$env:OPENROUTER_API_KEY=...` sözdizimini verdi; Windows Komut İstemi'nde (CMD) çalıştırırken sözdizimi hatası alındı ve `python` ile `set OPENROUTER_API_KEY=...` kullanılarak doğrulandı.
+  2. **JavaScript regex sözdizimi hatası (`web/app.js`):** Tarayıcı içi demo yönlendiricisindeki komut enjeksiyonu regex'inde `/` karakteri kaçırılmadığı için (`(/|~|\*)`) `SyntaxError: Invalid regular expression` oluştu; `node --check web/app.js` ile yakalanıp `(\/|~|\*)` şeklinde düzeltildi.
+  3. **Altın sete aşırı uyum (overfitting) riski:** `tools/build_clips.py` ilk taslağında `tests/golden_eval.json` sorularına birebir benzeyen anahtar kelimeler (`"commit ucu"`, `"main commit"`, `"branch olmali"`) yer alıyordu; bunlar çıkarılarak deterministik katmanın `N06` sorusundaki gerçek anlamsal sınırının `eval_report.md`'de görünmesi sağlandı.
+  4. **Soket bağımlı sunucu testi:** `app.py` kontrolü ilk aşamada canlı loopback bağlantısıyla denendi ve kısıtlı ortamda `WinError 10013` verdi; bunun yerine ağ/soket gerektirmeyen bellek içi `io.BytesIO` birim testleri (`tests/test_server.py`) ile değiştirildi.
