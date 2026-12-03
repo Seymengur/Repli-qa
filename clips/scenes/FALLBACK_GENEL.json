@@ -1,0 +1,28 @@
+{
+  "clip_id": "FALLBACK_GENEL",
+  "accent": "#9aa4b2",
+  "duration_s": 11.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "Biraz daha ayrıntı lazım"
+    },
+    {
+      "t": 1.0,
+      "kind": "note",
+      "text": "Triyaj: Ne oldu?"
+    },
+    {
+      "t": 4.17,
+      "kind": "note",
+      "text": "• commit kayboldu  • branch silindi  • push ters gitti"
+    },
+    {
+      "t": 7.33,
+      "kind": "note",
+      "text": "Biraz daha ayrıntı yaz."
+    }
+  ]
+}

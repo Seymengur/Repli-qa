@@ -1,0 +1,2 @@
+# Yalnızca Python standart kütüphanesi kullanılır (urllib, http.server, unittest, json, re).
+# Harici bağımlılık yoktur; bu dosya bilinçli olarak boştur.

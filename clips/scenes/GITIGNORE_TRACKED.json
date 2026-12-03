@@ -1,0 +1,33 @@
+{
+  "clip_id": "GITIGNORE_TRACKED",
+  "accent": "#5dffa8",
+  "duration_s": 12.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": ".gitignore neden çalışmıyor?"
+    },
+    {
+      "t": 1.0,
+      "kind": "cmd",
+      "text": "echo 'build/' >> .gitignore"
+    },
+    {
+      "t": 3.62,
+      "kind": "cmd",
+      "text": "git rm -r --cached build/"
+    },
+    {
+      "t": 6.25,
+      "kind": "cmd",
+      "text": "git commit -m \"build klasörü takipten çıktı\""
+    },
+    {
+      "t": 8.88,
+      "kind": "note",
+      "text": "Dosyalar diskte, repoda değil."
+    }
+  ]
+}

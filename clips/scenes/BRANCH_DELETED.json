@@ -1,0 +1,43 @@
+{
+  "clip_id": "BRANCH_DELETED",
+  "accent": "#ff5d5d",
+  "duration_s": 13.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "Silinen branch'i geri getirme"
+    },
+    {
+      "t": 1.0,
+      "kind": "cmd",
+      "text": "git branch -D feature/login"
+    },
+    {
+      "t": 2.92,
+      "kind": "out",
+      "text": "Deleted branch feature/login (was 7c1d2e3)."
+    },
+    {
+      "t": 4.83,
+      "kind": "note",
+      "text": "Hash'i not al: 7c1d2e3"
+    },
+    {
+      "t": 6.75,
+      "kind": "cmd",
+      "text": "git branch feature/login 7c1d2e3"
+    },
+    {
+      "t": 8.67,
+      "kind": "cmd",
+      "text": "git switch feature/login"
+    },
+    {
+      "t": 10.58,
+      "kind": "note",
+      "text": "Branch geri döndü."
+    }
+  ]
+}

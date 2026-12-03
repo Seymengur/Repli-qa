@@ -1,0 +1,33 @@
+{
+  "clip_id": "AMEND_LAST",
+  "accent": "#ffb347",
+  "duration_s": 16.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "Son commit'i düzeltme (amend)"
+    },
+    {
+      "t": 1.0,
+      "kind": "cmd",
+      "text": "git add unutulan_dosya.py"
+    },
+    {
+      "t": 4.62,
+      "kind": "cmd",
+      "text": "git commit --amend -m \"Giriş formu doğrulaması\""
+    },
+    {
+      "t": 8.25,
+      "kind": "out",
+      "text": "[main 2b3c4d5] Giriş formu doğrulaması"
+    },
+    {
+      "t": 11.88,
+      "kind": "note",
+      "text": "Push edilmişse: önce ekiple konuş."
+    }
+  ]
+}

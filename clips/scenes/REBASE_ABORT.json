@@ -1,0 +1,33 @@
+{
+  "clip_id": "REBASE_ABORT",
+  "accent": "#c58bff",
+  "duration_s": 12.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "Ters giden rebase'den dönüş"
+    },
+    {
+      "t": 1.0,
+      "kind": "cmd",
+      "text": "git rebase main"
+    },
+    {
+      "t": 3.62,
+      "kind": "out",
+      "text": "CONFLICT ... could not apply 6f7a8b9"
+    },
+    {
+      "t": 6.25,
+      "kind": "cmd",
+      "text": "git rebase --abort"
+    },
+    {
+      "t": 8.88,
+      "kind": "note",
+      "text": "Bittiyse: git reset --hard ORIG_HEAD"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "clip_id": "WAIT_LOOP",
+  "accent": "#9aa4b2",
+  "duration_s": 12.0,
+  "loop": true,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "Acil servis bekleme hattı"
+    },
+    {
+      "t": 1.0,
+      "kind": "note",
+      "text": "♪ Git Acil Servis — bekleme hattı ♪"
+    },
+    {
+      "t": 3.62,
+      "kind": "cmd",
+      "text": "git status --nabiz"
+    },
+    {
+      "t": 6.25,
+      "kind": "out",
+      "text": "Nabız: ▁▃▅▇▅▃▁"
+    },
+    {
+      "t": 8.88,
+      "kind": "note",
+      "text": "Nefes al... reflog her şeyi hatırlar."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "clip_id": "RESTORE_FILE",
+  "accent": "#5dffa8",
+  "duration_s": 13.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "Dosyayı geri getirme / değişiklikleri atma"
+    },
+    {
+      "t": 1.0,
+      "kind": "cmd",
+      "text": "git restore config.yml"
+    },
+    {
+      "t": 2.92,
+      "kind": "note",
+      "text": "Silinmiş ve commitlenmiş dosya:"
+    },
+    {
+      "t": 4.83,
+      "kind": "cmd",
+      "text": "git log --oneline -- rapor.md"
+    },
+    {
+      "t": 6.75,
+      "kind": "out",
+      "text": "e1f2a3b rapor.md silindi"
+    },
+    {
+      "t": 8.67,
+      "kind": "cmd",
+      "text": "git restore --source=e1f2a3b~1 rapor.md"
+    },
+    {
+      "t": 10.58,
+      "kind": "note",
+      "text": "Dosya geri geldi."
+    }
+  ]
+}

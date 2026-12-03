@@ -1,0 +1,33 @@
+{
+  "clip_id": "UNDO_LAST_COMMIT",
+  "accent": "#ffb347",
+  "duration_s": 12.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "Son commit'i geri al, değişiklikleri koru"
+    },
+    {
+      "t": 1.0,
+      "kind": "cmd",
+      "text": "git reset --soft HEAD~1"
+    },
+    {
+      "t": 3.62,
+      "kind": "cmd",
+      "text": "git status"
+    },
+    {
+      "t": 6.25,
+      "kind": "out",
+      "text": "Changes to be committed: ..."
+    },
+    {
+      "t": 8.88,
+      "kind": "note",
+      "text": "Commit gitti, emeğin duruyor."
+    }
+  ]
+}

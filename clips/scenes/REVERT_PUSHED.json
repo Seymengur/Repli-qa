@@ -1,0 +1,33 @@
+{
+  "clip_id": "REVERT_PUSHED",
+  "accent": "#5db8ff",
+  "duration_s": 12.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "Push edilmiş commit'i güvenle geri alma"
+    },
+    {
+      "t": 1.0,
+      "kind": "cmd",
+      "text": "git revert 8a9b0c1"
+    },
+    {
+      "t": 3.62,
+      "kind": "out",
+      "text": "[main d2e3f4a] Revert \"hatali fiyat hesabi\""
+    },
+    {
+      "t": 6.25,
+      "kind": "cmd",
+      "text": "git push"
+    },
+    {
+      "t": 8.88,
+      "kind": "note",
+      "text": "Geçmiş temiz, ekip mutlu."
+    }
+  ]
+}

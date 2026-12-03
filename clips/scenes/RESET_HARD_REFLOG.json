@@ -1,0 +1,43 @@
+{
+  "clip_id": "RESET_HARD_REFLOG",
+  "accent": "#ff5d5d",
+  "duration_s": 15.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "reset --hard sonrası kayıp commitler"
+    },
+    {
+      "t": 1.0,
+      "kind": "cmd",
+      "text": "git reflog"
+    },
+    {
+      "t": 3.25,
+      "kind": "out",
+      "text": "1a2b3c4 HEAD@{0}: reset: moving to HEAD~3"
+    },
+    {
+      "t": 5.5,
+      "kind": "out",
+      "text": "9f8e7d6 HEAD@{1}: commit: odeme modulu bitti"
+    },
+    {
+      "t": 7.75,
+      "kind": "cmd",
+      "text": "git reset --hard HEAD@{1}"
+    },
+    {
+      "t": 10.0,
+      "kind": "out",
+      "text": "HEAD is now at 9f8e7d6 odeme modulu bitti"
+    },
+    {
+      "t": 12.25,
+      "kind": "note",
+      "text": "Kurtarıldı. Reflog = Git'in kara kutusu."
+    }
+  ]
+}

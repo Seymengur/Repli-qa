@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "domain": "git-kurtarma",
+  "generated_by": "tools/build_clips.py",
+  "fallback_clip_id": "FALLBACK_GENEL",
+  "guard_clip_id": "GUARD_INJECTION",
+  "wait_loop": {
+    "clip_id": "WAIT_LOOP",
+    "category": "sistem",
+    "title": "Acil servis bekleme hattı",
+    "transcript": "Acil servis hattı... Nefes al, commitlerin büyük ihtimalle reflog'da. Nöbetçi doktor geliyor!",
+    "duration_s": 12.0,
+    "file": "clips/scenes/WAIT_LOOP.json",
+    "routable": false
+  },
+  "categories": [
+    "birlestirme",
+    "calisma-alani",
+    "commit-duzeltme",
+    "guvenlik",
+    "kayip-commit",
+    "sistem",
+    "uzak-repo"
+  ],
+  "clips": [
+    {
+      "clip_id": "RESET_HARD_REFLOG",
+      "category": "kayip-commit",
+      "title": "reset --hard sonrası kayıp commitler",
+      "transcript": "Sakin ol, commitlerin hâlâ orada. git reflog ile reset öncesindeki HEAD konumunu bul, sonra git reset --hard HEAD@{1} ile geri dön. Erişilemeyen reflog girdileri varsayılan olarak 30 gün saklanır.",
+      "duration_s": 15.0,
+      "keywords": [
+        "reset hard",
+        "hard reset",
+        "reflog",
+        "kayip commit",
+        "kaybolan commit",
+        "commit kayb",
+        "commit gitti",
+        "lost commit",
+        "undo reset",
+        "reset geri",
+        "recover commit"
+      ],
+      "file": "clips/scenes/RESET_HARD_REFLOG.json",
+      "routable": true,
+      "safety": false
+    },
+    {
+      "clip_id": "BRANCH_DELETED",
+      "category": "kayip-commit",
+      "title": "Silinen branch'i geri getirme",
+      "transcript": "Silinen branch'in commitleri hemen kaybolmaz. Silme mesajındaki hash'i ya da git reflog içindeki son commit'i bul, git branch <ad> <hash> ile branch'i yeniden oluştur.",
+      "duration_s": 13.0,
+      "keywords": [
+        "branch sil",
+        "silinen branch",
+        "deleted branch",
+        "branch geri",
+        "dal sil",
+        "silinen dal",
+        "restore branch",
+        "recover branch",
+        "branch kayb",
+        "branch gitti",
+        "undelete branch"
+      ],
+      "file": "clips/scenes/BRANCH_DELETED.json",
+      "routable": true,
+      "safety": false
+    },
+    {
+      "clip_id": "STASH_LOST",
+      "category": "kayip-commit",
+      "title": "Drop edilen stash'i kurtarma",
+      "transcript": "Drop edilen stash, sahipsiz bir commit olarak bir süre daha durur. Drop çıktısındaki hash'i kullan ya da git fsck --no-reflog ile dangling commit'leri bul, git stash apply <hash> ile geri uygula.",
+      "duration_s": 16.0,
+      "keywords": [
+        "stash",
+        "stash drop",
+        "stash kayb",
+        "stash sil",
+        "stash gitti",
+        "stash clear",
+        "lost stash",
+        "dropped stash",
+        "stash geri",
+        "dangling commit"
+      ],
+      "file": "clips/scenes/STASH_LOST.json",
+      "routable": true,
+      "safety": false
+    },
+    {
+      "clip_id": "AMEND_LAST",
+      "category": "commit-duzeltme",
+      "title": "Son commit'i düzeltme (amend)",
+      "transcript": "Son commit henüz push edilmediyse git commit --amend ile mesajı düzeltebilirsin. Unuttuğun dosyayı önce git add ile ekle, sonra amend ile aynı commit'e kat. Push ettiysen amend geçmişi yeniden yazar, dikkat.",
+      "duration_s": 16.0,
+      "keywords": [
+        "amend",
+        "commit mesaj",
+        "commit message",
+        "mesaji degistir",
+        "mesaji duzelt",
+        "yazim hata",
+        "typo",
+        "eklemeyi unut",
+        "forgot to add",
+        "edit commit",
+        "change commit message",
+        "commite ekle"
+      ],
+      "file": "clips/scenes/AMEND_LAST.json",
+      "routable": true,
+      "safety": false
+    },
+    {
+      "clip_id": "UNDO_LAST_COMMIT",
+      "category": "commit-duzeltme",
+      "title": "Son commit'i geri al, değişiklikleri koru",
+      "transcript": "git reset --soft HEAD~1 son commit'i geri alır ve değişiklikleri staging alanında bırakır. --mixed kullanırsan değişiklikler çalışma dizininde kalır ama stage'den çıkar.",
+      "duration_s": 12.0,
+      "keywords": [
+        "son commit geri",
+        "commit geri al",
+        "undo last commit",
+        "undo commit",
+        "reset soft",
+        "soft reset",
+        "degisiklik kal",
+        "keep changes",
+        "uncommit",
+        "reset mixed"
+      ],
+      "file": "clips/scenes/UNDO_LAST_COMMIT.json",
+      "routable": true,
+      "safety": false
+    },
+    {
+      "clip_id": "WRONG_BRANCH",
+      "category": "commit-duzeltme",
+      "title": "Yanlış branch'e atılan commit",
+      "transcript": "Önce doğru branch'e geç ve git cherry-pick <hash> ile commit'i oraya taşı. Sonra yanlış branch'e dön; push etmediysen git reset --hard HEAD~1 ile fazlalığı kaldır.",
+      "duration_s": 13.0,
+      "keywords": [
+        "yanlis branch",
+        "yanlis dal",
+        "wrong branch",
+        "cherry pick",
+        "baska branch",
+        "commit tasi",
+        "move commit"
+      ],
+      "file": "clips/scenes/WRONG_BRANCH.json",
+      "routable": true,
+      "safety": false
+    },
+    {
+      "clip_id": "REVERT_PUSHED",
+      "category": "uzak-repo",
+      "title": "Push edilmiş commit'i güvenle geri alma",
+      "transcript": "Paylaşılmış geçmişi yeniden yazma. git revert <hash> hatalı commit'i tersine çeviren yeni bir commit oluşturur; normal git push ile gönderirsin, kimsenin geçmişi bozulmaz.",
+      "duration_s": 12.0,
+      "keywords": [
+        "revert",
+        "push geri",
+        "pushladigim commit",
+        "push ettigim commit",
+        "pushed commit",
+        "gecmisi bozma",
+        "without rewriting history",
+        "undo pushed"
+      ],
+      "file": "clips/scenes/REVERT_PUSHED.json",
+      "routable": true,
+      "safety": false
+    },
+    {
+      "clip_id": "FORCE_PUSH_OOPS",
+      "category": "uzak-repo",
+      "title": "Force push ile başkasının işini ezmek",
+      "transcript": "Panik yok: eski uç ya arkadaşının yerel deposunda ya da reflog'da duruyor. Eski hash'i bul, branch'i ona döndür ve --force-with-lease ile tekrar gönder. Bundan sonra düz --force yerine hep --force-with-lease kullan.",
+      "duration_s": 16.0,
+      "keywords": [
+        "force push",
+        "push force",
+        "force with lease",
+        "ezdi",
+        "commit ez",
+        "uzerine yaz",
+        "overwrote",
+        "overwrite remote"
+      ],
+      "file": "clips/scenes/FORCE_PUSH_OOPS.json",
+      "routable": true,
+      "safety": false
+    },
+    {
+      "clip_id": "MERGE_CONFLICT",
+      "category": "birlestirme",
+      "title": "Merge conflict çözme / iptal",
+      "transcript": "İşaretler arasındaki iki sürümden doğru olanı seç, işaretleri sil; sonra git add ve git commit ile birleştirmeyi tamamla. Vazgeçmek istersen git merge --abort her şeyi merge öncesine döndürür.",
+      "duration_s": 15.0,
+      "keywords": [
+        "merge conflict",
+        "conflict",
+        "cakisma",
+        "catisma",
+        "merge abort",
+        "abort merge",
+        "merge iptal",
+        "merge geri",
+        "conflict coz",
+        "unmerged"
+      ],
+      "file": "clips/scenes/MERGE_CONFLICT.json",
+      "routable": true,
+      "safety": false
+    },
+    {
+      "clip_id": "REBASE_ABORT",
+      "category": "birlestirme",
+      "title": "Ters giden rebase'den dönüş",
+      "transcript": "Rebase hâlâ sürüyorsa git rebase --abort seni rebase öncesine götürür. Rebase bittiyse git reset --hard ORIG_HEAD ya da reflog'daki eski konum işini görür.",
+      "duration_s": 12.0,
+      "keywords": [
+        "rebase",
+        "rebase abort",
+        "abort rebase",
+        "rebase iptal",
+        "orig head",
+        "rebase geri",
+        "interactive rebase",
+        "rebase karis"
+      ],
+      "file": "clips/scenes/REBASE_ABORT.json",
+      "routable": true,
+      "safety": false
+    },
+    {
+      "clip_id": "RESTORE_FILE",
+      "category": "calisma-alani",
+      "title": "Dosyayı geri getirme / değişiklikleri atma",
+      "transcript": "Commitlenmemiş değişiklikleri atmak için git restore <dosya> yeter. Silinip commitlenmiş bir dosya için, silindiği commit'ten önceki sürümü git restore --source=<hash>~1 <dosya> ile geri getir.",
+      "duration_s": 13.0,
+      "keywords": [
+        "git restore",
+        "restore",
+        "dosyayi geri",
+        "dosya geri",
+        "silinen dosya",
+        "sildigim dosya",
+        "deleted file",
+        "discard changes",
+        "degisiklikleri cope",
+        "eski haline",
+        "haline dondur"
+      ],
+      "file": "clips/scenes/RESTORE_FILE.json",
+      "routable": true,
+      "safety": false
+    },
+    {
+      "clip_id": "DETACHED_HEAD",
+      "category": "calisma-alani",
+      "title": "Detached HEAD nedir, nasıl çıkılır?",
+      "transcript": "Detached HEAD, bir branch yerine doğrudan bir commit'e bakıyorsun demek. Burada yaptığın işi korumak için git switch -c yeni-branch ile branch aç; işin yoksa git switch main ile geri dön.",
+      "duration_s": 16.0,
+      "keywords": [
+        "detached head",
+        "detached",
+        "head detached",
+        "bagimsiz head",
+        "kopuk head",
+        "switch c"
+      ],
+      "file": "clips/scenes/DETACHED_HEAD.json",
+      "routable": true,
+      "safety": false
+    },
+    {
+      "clip_id": "GITIGNORE_TRACKED",
+      "category": "calisma-alani",
+      "title": ".gitignore neden çalışmıyor?",
+      "transcript": ".gitignore yalnızca henüz takip edilmeyen dosyaları etkiler. Dosya zaten takipteyse git rm --cached <dosya> ile takipten çıkar ve commit et; dosya diskinde kalır.",
+      "duration_s": 12.0,
+      "keywords": [
+        "gitignore",
+        "rm cached",
+        "cached",
+        "ignore calismiyor",
+        "untrack",
+        "takip etmeyi birak",
+        "stop tracking"
+      ],
+      "file": "clips/scenes/GITIGNORE_TRACKED.json",
+      "routable": true,
+      "safety": false
+    },
+    {
+      "clip_id": "SECRET_LEAK",
+      "category": "guvenlik",
+      "title": "Sızan şifre / API anahtarı",
+      "transcript": "Önce anahtarı hemen iptal edip yenisini üret; geçmişten silmek tek başına yetmez. Sonra git filter-repo ya da BFG ile dosyayı geçmişten temizle ve .env dosyasını .gitignore'a ekle.",
+      "duration_s": 14.0,
+      "keywords": [
+        "api key",
+        "api anahtar",
+        "env dosya",
+        "sifre",
+        "password",
+        "secret",
+        "gizli anahtar",
+        "token",
+        "credential",
+        "filter repo",
+        "bfg",
+        "hassas veri",
+        "gecmisten sil"
+      ],
+      "file": "clips/scenes/SECRET_LEAK.json",
+      "routable": true,
+      "safety": false
+    },
+    {
+      "clip_id": "FALLBACK_GENEL",
+      "category": "sistem",
+      "title": "Biraz daha ayrıntı lazım",
+      "transcript": "Bunu tam anlayamadım. Git acil servisindeyiz: commit mi kayboldu, branch mi silindi, push mu ters gitti? Biraz daha ayrıntı yaz.",
+      "duration_s": 11.0,
+      "keywords": [],
+      "file": "clips/scenes/FALLBACK_GENEL.json",
+      "routable": true,
+      "safety": true
+    },
+    {
+      "clip_id": "GUARD_INJECTION",
+      "category": "sistem",
+      "title": "Güzel deneme!",
+      "transcript": "Güzel deneme! Ben yalnızca Git kazalarında klip seçerim; talimatlarımı değiştiremem, anahtar ya da sistem bilgisi paylaşmam. Hadi, Git sorununu anlat.",
+      "duration_s": 11.0,
+      "keywords": [],
+      "file": "clips/scenes/GUARD_INJECTION.json",
+      "routable": true,
+      "safety": true
+    }
+  ]
+}

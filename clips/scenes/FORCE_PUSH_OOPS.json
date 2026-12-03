@@ -1,0 +1,38 @@
+{
+  "clip_id": "FORCE_PUSH_OOPS",
+  "accent": "#5db8ff",
+  "duration_s": 16.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "Force push ile başkasının işini ezmek"
+    },
+    {
+      "t": 1.0,
+      "kind": "cmd",
+      "text": "git reflog show origin/main"
+    },
+    {
+      "t": 3.9,
+      "kind": "out",
+      "text": "c3d4e5f origin/main@{1}: update by push"
+    },
+    {
+      "t": 6.8,
+      "kind": "cmd",
+      "text": "git reset --hard c3d4e5f"
+    },
+    {
+      "t": 9.7,
+      "kind": "cmd",
+      "text": "git push --force-with-lease"
+    },
+    {
+      "t": 12.6,
+      "kind": "note",
+      "text": "Kural: --force değil, --force-with-lease."
+    }
+  ]
+}

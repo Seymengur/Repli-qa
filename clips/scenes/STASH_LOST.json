@@ -1,0 +1,43 @@
+{
+  "clip_id": "STASH_LOST",
+  "accent": "#ff5d5d",
+  "duration_s": 16.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "Drop edilen stash'i kurtarma"
+    },
+    {
+      "t": 1.0,
+      "kind": "cmd",
+      "text": "git stash drop"
+    },
+    {
+      "t": 3.42,
+      "kind": "out",
+      "text": "Dropped refs/stash@{0} (4e5f6a7...)"
+    },
+    {
+      "t": 5.83,
+      "kind": "cmd",
+      "text": "git fsck --no-reflog | grep 'dangling commit'"
+    },
+    {
+      "t": 8.25,
+      "kind": "out",
+      "text": "dangling commit 4e5f6a7"
+    },
+    {
+      "t": 10.67,
+      "kind": "cmd",
+      "text": "git stash apply 4e5f6a7"
+    },
+    {
+      "t": 13.08,
+      "kind": "note",
+      "text": "Değişiklikler geri geldi."
+    }
+  ]
+}

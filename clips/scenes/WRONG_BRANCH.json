@@ -1,0 +1,38 @@
+{
+  "clip_id": "WRONG_BRANCH",
+  "accent": "#ffb347",
+  "duration_s": 13.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "Yanlış branch'e atılan commit"
+    },
+    {
+      "t": 1.0,
+      "kind": "cmd",
+      "text": "git switch develop"
+    },
+    {
+      "t": 3.3,
+      "kind": "cmd",
+      "text": "git cherry-pick 5d6e7f8"
+    },
+    {
+      "t": 5.6,
+      "kind": "cmd",
+      "text": "git switch main"
+    },
+    {
+      "t": 7.9,
+      "kind": "cmd",
+      "text": "git reset --hard HEAD~1"
+    },
+    {
+      "t": 10.2,
+      "kind": "note",
+      "text": "Commit doğru adreste."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+"""Ortam değişkenlerinden yapılandırma (anahtar yalnızca buradan okunur, asla loglanmaz)."""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+
+
+def _env_float(name: str, default: float, lo: float, hi: float) -> float:
+    """Bozuk/aralık dışı değerde varsayılana düş; asla exception fırlatma."""
+    raw = os.environ.get(name)
+    try:
+        val = float(raw) if raw not in (None, "") else default
+    except ValueError:
+        return default
+    return val if lo <= val <= hi else default
+
+
+@dataclass(frozen=True)
+class Settings:
+    api_key: str | None = field(default=None, repr=False)  # repr=False: anahtar log/print'e sızmasın
+    model: str = "qwen/qwen-2.5-7b-instruct"
+    timeout_ms: float = 2000.0
+    confidence_threshold: float = 0.55
+    rule_fast_threshold: float = 0.60
+    rule_min_confidence: float = 0.30
+    max_input_chars: int = 500
+    hard_max_chars: int = 10000
+
+    @property
+    def llm_enabled(self) -> bool:
+        return bool(self.api_key)
+
+    @classmethod
+    def from_env(cls) -> "Settings":
+        key = (os.environ.get("OPENROUTER_API_KEY") or "").strip()
+        if key in ("", "your_key_here"):  # .env.example'daki yer tutucu gerçek anahtar sayılmaz
+            key = None
+        return cls(
+            api_key=key,
+            model=(os.environ.get("OPENROUTER_MODEL") or cls.model).strip(),
+            timeout_ms=_env_float("TIMEOUT_MS", 2000.0, 100.0, 30000.0),
+            confidence_threshold=_env_float("CONFIDENCE_THRESHOLD", 0.55, 0.0, 1.0),
+            rule_fast_threshold=_env_float("RULE_FAST_THRESHOLD", 0.60, 0.0, 1.0),
+            rule_min_confidence=_env_float("RULE_MIN_CONFIDENCE", 0.30, 0.0, 1.0),
+            max_input_chars=int(_env_float("MAX_INPUT_CHARS", 500, 50, 5000)),
+        )

@@ -1,0 +1,38 @@
+{
+  "clip_id": "MERGE_CONFLICT",
+  "accent": "#c58bff",
+  "duration_s": 15.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "Merge conflict çözme / iptal"
+    },
+    {
+      "t": 1.0,
+      "kind": "cmd",
+      "text": "git merge feature/sepet"
+    },
+    {
+      "t": 3.7,
+      "kind": "out",
+      "text": "CONFLICT (content): Merge conflict in sepet.js"
+    },
+    {
+      "t": 6.4,
+      "kind": "note",
+      "text": "<<<<<<< HEAD ... ======= ... >>>>>>> feature/sepet"
+    },
+    {
+      "t": 9.1,
+      "kind": "cmd",
+      "text": "git add sepet.js && git commit"
+    },
+    {
+      "t": 11.8,
+      "kind": "note",
+      "text": "Vazgeç: git merge --abort"
+    }
+  ]
+}

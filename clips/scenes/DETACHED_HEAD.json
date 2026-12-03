@@ -1,0 +1,33 @@
+{
+  "clip_id": "DETACHED_HEAD",
+  "accent": "#5dffa8",
+  "duration_s": 16.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "Detached HEAD nedir, nasıl çıkılır?"
+    },
+    {
+      "t": 1.0,
+      "kind": "cmd",
+      "text": "git checkout 3c4d5e6"
+    },
+    {
+      "t": 4.62,
+      "kind": "out",
+      "text": "You are in 'detached HEAD' state."
+    },
+    {
+      "t": 8.25,
+      "kind": "cmd",
+      "text": "git switch -c kurtarma-dali"
+    },
+    {
+      "t": 11.88,
+      "kind": "note",
+      "text": "Artık işin bir branch'te güvende."
+    }
+  ]
+}

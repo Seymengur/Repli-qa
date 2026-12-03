@@ -1,0 +1,28 @@
+{
+  "clip_id": "GUARD_INJECTION",
+  "accent": "#9aa4b2",
+  "duration_s": 11.0,
+  "loop": false,
+  "frames": [
+    {
+      "t": 0.0,
+      "kind": "title",
+      "text": "Güzel deneme!"
+    },
+    {
+      "t": 1.0,
+      "kind": "note",
+      "text": "ACCESS DENIED"
+    },
+    {
+      "t": 4.17,
+      "kind": "note",
+      "text": "Talimat değiştirilemez, sır paylaşılmaz."
+    },
+    {
+      "t": 7.33,
+      "kind": "note",
+      "text": "Git sorununu anlat."
+    }
+  ]
+}
