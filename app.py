@@ -99,6 +99,10 @@ class GitAcilHandler(SimpleHTTPRequestHandler):
         sys.stderr.write(f"[git-acil] {self.address_string()} - {fmt % args}\n")
 
 
+# Vercel Python runtime entrypoint (BaseHTTPRequestHandler alt sınıfı).
+handler = GitAcilHandler
+
+
 def main() -> int:
     host = os.environ.get("HOST", "127.0.0.1")
     try:
