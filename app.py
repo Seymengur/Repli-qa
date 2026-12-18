@@ -100,7 +100,8 @@ class GitAcilHandler(SimpleHTTPRequestHandler):
 
 
 # Vercel Python runtime entrypoint (BaseHTTPRequestHandler alt sınıfı).
-handler = GitAcilHandler
+class handler(GitAcilHandler):
+    pass
 
 
 def main() -> int:
