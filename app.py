@@ -58,7 +58,9 @@ class GitAcilHandler(SimpleHTTPRequestHandler):
                 "status": "ok",
                 "mode": "hybrid" if cfg.llm_enabled else "deterministic",
                 "llm_enabled": cfg.llm_enabled,
+                "provider": cfg.provider if cfg.llm_enabled else None,
                 "model": cfg.model if cfg.llm_enabled else None,
+                "runtime": "vercel" if os.environ.get("VERCEL") else "local",
             })
             return
         if self._is_forbidden_path():

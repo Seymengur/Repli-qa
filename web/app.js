@@ -589,11 +589,14 @@
       const info = await resp.json();
       state.backendAvailable = true;
       state.backendMode = info.mode || "deterministic";
+      const isRemote = window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1";
+      const hostLabel = info.runtime === "vercel" ? "Vercel" : (isRemote ? "Uzak Sunucu" : "Yerel Sunucu");
       if (info.llm_enabled) {
-        ui.modeBadge.textContent = `Hibrit Mod · ${info.model}`;
+        const modeLabel = info.provider === "gemini" ? "Hibrit / Gemini Mod" : "Hibrit Mod";
+        ui.modeBadge.textContent = `${hostLabel} · ${modeLabel} (${info.model})`;
         ui.modeBadge.className = "badge badge-ok";
       } else {
-        ui.modeBadge.textContent = "Yerel Sunucu · Deterministik Mod";
+        ui.modeBadge.textContent = `${hostLabel} · Deterministik Mod`;
         ui.modeBadge.className = "badge badge-info";
       }
     } catch (_) {

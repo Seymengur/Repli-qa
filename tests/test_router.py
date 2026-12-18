@@ -58,6 +58,20 @@ class TestConfigSecurity(unittest.TestCase):
         resp = call_openrouter("git reflog", mf, cfg)
         self.assertEqual(resp.status, "no_key")
 
+    def test_gemini_and_google_api_key_fallback(self) -> None:
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "  gem-test-key  ", "GOOGLE_API_KEY": ""}, clear=True):
+            cfg = Settings.from_env()
+            self.assertTrue(cfg.llm_enabled)
+            self.assertEqual(cfg.provider, "gemini")
+            self.assertEqual(cfg.api_key, "gem-test-key")
+            self.assertEqual(cfg.model, "gemini-3.5-flash-lite")
+
+        with mock.patch.dict(os.environ, {"GOOGLE_API_KEY": "  goog-test-key  "}, clear=True):
+            cfg = Settings.from_env()
+            self.assertTrue(cfg.llm_enabled)
+            self.assertEqual(cfg.provider, "gemini")
+            self.assertEqual(cfg.api_key, "goog-test-key")
+
 
 class TestSchemaAndValidation(unittest.TestCase):
     def setUp(self) -> None:

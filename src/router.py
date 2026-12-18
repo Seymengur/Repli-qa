@@ -16,7 +16,7 @@ from typing import Any
 
 from . import rules
 from .config import Settings
-from .llm import LLMCaller, LLMResponse, call_openrouter
+from .llm import LLMCaller, LLMResponse, call_llm
 from .manifest import DEFAULT_MANIFEST, Manifest, load_manifest
 from .validate import parse_llm_output, sanitize_reason, validate_final_response
 
@@ -160,7 +160,7 @@ def route(
     llm_status = "not_called"
     should_call_llm = (use_llm is True) or (use_llm is None and (llm is not None or cfg.llm_enabled))
     if should_call_llm:
-        caller = llm or call_openrouter
+        caller = llm or call_llm
         try:
             llm_resp: LLMResponse = caller(clipped, mf, cfg)
         except TimeoutError:

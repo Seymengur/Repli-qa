@@ -34,7 +34,23 @@ class TestServerHandler(unittest.TestCase):
         self.assertEqual(code, 200)
         data = json.loads(body.decode("utf-8"))
         self.assertEqual(data["status"], "ok")
+        self.assertIn(data["runtime"], ("local", "vercel"))
         self.assertNotIn("api_key", data)
+
+    def test_health_endpoint_reports_vercel_and_gemini(self) -> None:
+        with unittest.mock.patch.dict(
+            "os.environ",
+            {"VERCEL": "1", "GEMINI_API_KEY": "test-gemini-key"},
+            clear=False,
+        ):
+            code, _, body = _dispatch(b"GET /api/health HTTP/1.1\r\nHost: localhost\r\n\r\n")
+        self.assertEqual(code, 200)
+        data = json.loads(body.decode("utf-8"))
+        self.assertEqual(data["runtime"], "vercel")
+        self.assertEqual(data["mode"], "hybrid")
+        self.assertTrue(data["llm_enabled"])
+        self.assertEqual(data["provider"], "gemini")
+        self.assertEqual(data["model"], "gemini-3.5-flash-lite")
 
     def test_dotenv_is_blocked(self) -> None:
         code, _, _ = _dispatch(b"GET /.env HTTP/1.1\r\nHost: localhost\r\n\r\n")
